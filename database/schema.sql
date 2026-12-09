@@ -1,0 +1,34 @@
+CREATE DATABASE IF NOT EXISTS womens_health CHARACTER SET utf8mb4;
+USE womens_health;
+CREATE TABLE users (
+  user_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(40) NOT NULL UNIQUE,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('user','admin') NOT NULL DEFAULT 'user',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE cycles (
+  cycle_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NULL,
+  notes TEXT NULL,
+  CONSTRAINT fk_cycles_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+CREATE TABLE symptoms (
+  symptom_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  cycle_id INT UNSIGNED NOT NULL,
+  symptom_name VARCHAR(80) NOT NULL,
+  severity ENUM('Mild','Moderate','Severe') NOT NULL DEFAULT 'Mild',
+  logged_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_symptoms_cycle FOREIGN KEY (cycle_id) REFERENCES cycles(cycle_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+CREATE TABLE reminders (
+  reminder_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  title VARCHAR(120) NOT NULL,
+  remind_at DATETIME NOT NULL,
+  status ENUM('Pending','Done') NOT NULL DEFAULT 'Pending',
+  CONSTRAINT fk_reminders_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+) ENGINE=InnoDB;

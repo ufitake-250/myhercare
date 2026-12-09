@@ -1,0 +1,2 @@
+-- The demo data is created by PHP so the password is hashed properly.
+-- Run:  php database/seed.php   (after importing schema.sql)
