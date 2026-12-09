@@ -1,0 +1,127 @@
+# HerCare: Online Women's Health Tracker
+
+HerCare is a web application where women can track their **menstrual cycles**, log **symptoms** and set **reminders**, in a private account protected by a login. It is inspired by period-tracking apps such as Flo, and it is built with plain **PHP**, **MySQL**, **HTML**, **CSS** and **JavaScript** (no frameworks). The site header shows the brand name *Bloom*.
+
+> **Disclaimer:** this project is for information and learning only. It is not a medical tool and does not replace advice from a doctor.
+
+---
+
+## Features
+
+- **Accounts:** register, log in and log out. Passwords are stored hashed, and every page except Home, About, Features, Login and Register requires a login.
+- **Overview dashboard:**
+  - the current **cycle day** with a progress ring (for example "Day 12 of about 28")
+  - the current phase: period, follicular, fertile window, ovulation or luteal
+  - days until the next period (or how late it is), the fertile window and the ovulation date
+  - a day-by-day strip of the cycle, with today highlighted
+  - statistics: average cycle length, average period length, cycles tracked, symptoms logged and upcoming reminders
+- **My cycles:** add, edit and delete periods (start date, end date, notes).
+- **Symptoms:** add, edit and delete symptoms with a severity, notes and a date.
+- **Reminders:** add, edit and delete reminders with a title, description, date and time.
+- **Navigation:** top tabs (Home, About, Features, Login / Dashboard, Logout), a vertical menu inside the dashboard, and the logged-in user's name shown in the top corner.
+- **Design:** pink, lavender and white, responsive layout, and a footer on every page.
+- **Client-side validation:** JavaScript checks the login and registration forms before they are sent. The server validates everything again.
+
+---
+
+## Built with
+
+| Part | Technology |
+|------|------------|
+| Back end | PHP 8+ with PDO |
+| Database | MySQL / MariaDB |
+| Front end | HTML, CSS, vanilla JavaScript |
+| Local server | XAMPP (Apache + MySQL) |
+
+---
+
+## Getting started (XAMPP on Windows)
+
+1. **Install XAMPP** and start **Apache** and **MySQL** in the XAMPP Control Panel.
+2. **Get the project.** Clone it or download the ZIP, and put the folder in `C:\xampp\htdocs\`, so you have `C:\xampp\htdocs\myhercare`.
+3. **Create the database.** Open <http://localhost/phpmyadmin>, click **New**, create a database named `hercare` (collation `utf8mb4_general_ci`), then open the **Import** tab and import the SQL file from the `database` folder.
+4. **Check the database settings** in `config/database.php`. The defaults are:
+
+   | Setting | Default | Environment variable |
+   |---------|---------|----------------------|
+   | Host | `127.0.0.1` | `DB_HOST` |
+   | Port | `3306` | `DB_PORT` |
+   | Database | `hercare` | `DB_NAME` |
+   | User | `root` | `DB_USER` |
+   | Password | *(empty)* | `DB_PASS` |
+
+   If your MySQL has a different user or password, change them in this file or set the environment variables.
+5. **Open the site:** <http://localhost/myhercare/public/>
+6. Click **Register**, create an account and start tracking.
+
+You can also run it without Apache. From the project folder, run `php -S localhost:8000 -t public` and open <http://localhost:8000>.
+
+---
+
+## Project structure
+
+```
+myhercare/
+├── config/
+│   └── database.php        # PDO connection (settings above)
+├── database/               # SQL files for the hercare database
+├── includes/
+│   ├── auth.php            # session start, helpers, login check
+│   ├── header.php          # top tabs, user name, dashboard sidebar
+│   ├── footer.php          # shared footer
+│   └── queries.php         # database helper functions
+└── public/                 # web root: open these pages in the browser
+    ├── index.php           # Home
+    ├── about.php           # About
+    ├── features.php        # Features
+    ├── register.php        # Registration form
+    ├── process-registration.php
+    ├── login.php           # Login
+    ├── logout.php          # Logout
+    ├── dashboard.php       # Overview (cycle day counter)
+    ├── cycles.php          # My cycles
+    ├── symptoms.php        # Symptoms
+    ├── reminders.php       # Reminders
+    └── assets/
+        ├── css/style.css
+        └── js/validation.js
+```
+
+---
+
+## Database
+
+The application uses four related tables. One user has many cycles, symptoms and reminders.
+
+| Table | Purpose |
+|-------|---------|
+| `users` | Accounts: username, email and a hashed password |
+| `cycles` | Periods: start date, end date and notes, for one user |
+| `symptoms` | Logged symptoms: name, severity, notes and date |
+| `reminders` | Reminders: title, description, date, time and a completed flag |
+
+---
+
+## Security
+
+- Passwords are hashed with PHP's `password_hash()` and checked with `password_verify()`.
+- All database queries use **PDO prepared statements** against SQL injection.
+- Output is escaped with `htmlspecialchars()` against cross-site scripting (XSS).
+- The session id is regenerated at login and registration.
+- Every edit or delete checks that the record belongs to the logged-in user.
+- Deleting is done with POST requests only.
+
+---
+
+## Known limitations and future work
+
+- Forms do not yet use CSRF tokens.
+- There is no password reset or email verification.
+- Reminders are listed on the dashboard but are not sent by email or notification.
+- Possible next steps: a monthly calendar view, charts for cycle length and symptoms, an admin area and a JSON API.
+
+---
+
+## About the project
+
+HerCare was built step by step as a web programming course project, from static HTML pages to a PHP and MySQL application.
